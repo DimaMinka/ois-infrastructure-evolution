@@ -824,21 +824,21 @@
           
           <div class="faq-item">
             <button class="faq-trigger">
-              <span>Will this migration cause any platform downtime?</span>
+              <span>How does the Phased Rollout &amp; Shadow Traffic testing strategy work?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-content">
-              <p>Zero downtime. All new pipeline components deploy behind Feature Flags. We run shadow traffic verification on cloned payloads to validate performance before cutover.</p>
+              <p>We deploy behind Feature Flags with zero downtime. Initial traffic is cloned in "Shadow Mode" to test live load without affecting production. Main traffic is then gradually shifted (1% → 10% → 100%) with instant 1-second rollback capabilities.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-trigger">
-              <span>How much maintenance do custom MCP servers require?</span>
+              <span>Why do we enforce a 20% safety margin on Traffic Shaping?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-content">
-              <p>Minimal. Custom MCP servers are built using official SDK standards over existing API routes, with zero additional state or database overhead to maintain.</p>
+              <p>External CRM APIs throttle or drop connections when hitting 100% capacity. By capping max load at 80% of documented hard limits, we absorb sudden volume spikes while keeping origin connections operating smoothly.</p>
             </div>
           </div>
 
@@ -848,17 +848,37 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-content">
-              <p>Idempotency keys (UUID v4) assigned at the Keeper Buffer layer ensure a strict one-to-one mapping across all background retries and recon crons.</p>
+              <p>Every transaction receives a unique Idempotency Key (UUID v4) at the Keeper Buffer layer. Regardless of how many background retries occur during CRM outages, the CRM recognizes the key and enforces strict single-record creation.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-trigger">
-              <span>How does Traffic Shaping handle unannounced CRM rate-limit changes?</span>
+              <span>How do we prevent AI Log Agent false positives and alert fatigue?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-content">
-              <p>Traffic Shaping operates with a mandatory 20% safety margin below documented hard limits, automatically buffering surplus leads in the Keeper Queue.</p>
+              <p>Initial rollouts use a Human-in-the-Loop validation workflow. Furthermore, automated Discord RCA alerts trigger only when AI confidence thresholds exceed 85–90% based on historical log patterns and repository Runbooks.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span>How is MCP Server Sprawl governed across teams?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <p>We maintain a Centralized Internal MCP Registry with explicit team ownership assigned per server node (e.g., DevOps for DigitalOcean MCP, Backend Lead for Fireberry MCP, Full-Stack for Marketing MCP).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span>How does Batch Chunking reduce CRM HTTP overhead by 60–80%?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <p>Instead of executing 50 individual HTTP requests for 50 leads, the Keeper Queue collects and bundles payloads into a single bulk batch request every 5 seconds or 50 items.</p>
             </div>
           </div>
 

@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!isLoaded) {
         try {
-          const response = await fetch('/chat-overview.md');
+          const response = await fetch('./chat-overview.md');
           if (!response.ok) throw new Error('Markdown file not found');
           const markdownText = await response.text();
           
