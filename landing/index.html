@@ -61,57 +61,193 @@
 
           <div class="pipeline-grid">
             <!-- Node 1: Client Request -->
-            <div class="pipeline-node node-client">
-              <div class="node-icon">⚡</div>
-              <div class="node-body">
-                <span class="node-tag">Step 1: Client Payload</span>
-                <h4>Incoming Webhook</h4>
-                <p>Lead / Order Submit</p>
+            <div class="pipeline-card">
+              <div class="card-status-bar bg-blue"></div>
+              <div class="card-icon-wrap">⚡</div>
+              <div class="card-content">
+                <span class="card-step">Step 01</span>
+                <h4>Client Payload</h4>
+                <p class="card-desc">Lead / Order Webhook</p>
+                <div class="card-meta">
+                  <span class="meta-tag">HTTP POST</span>
+                </div>
               </div>
             </div>
 
-            <!-- Connector 1 -->
-            <div class="flow-connector">
-              <div class="particle particle-fast"></div>
-              <span class="latency-badge">&lt; 10ms</span>
+            <!-- Flow Arrow 1 -->
+            <div class="flow-arrow-wrap">
+              <div class="flow-line">
+                <div class="flow-dot dot-blue"></div>
+              </div>
+              <span class="flow-speed-tag">&lt; 10ms</span>
             </div>
 
             <!-- Node 2: Keeper Buffer -->
-            <div class="pipeline-node node-keeper highlight-node">
-              <div class="node-icon">🛡️</div>
-              <div class="node-body">
-                <span class="node-tag tag-success">Step 2: Buffer Layer</span>
+            <div class="pipeline-card card-highlight">
+              <div class="card-status-bar bg-emerald"></div>
+              <div class="card-icon-wrap icon-emerald">🛡️</div>
+              <div class="card-content">
+                <span class="card-step step-emerald">Step 02 • Buffer</span>
                 <h4>Keeper Queue</h4>
-                <p>Assign UUID & Detach</p>
+                <p class="card-desc">Assign UUID & Detach</p>
+                <div class="card-meta">
+                  <span class="meta-tag tag-emerald">202 Accepted (&lt;100ms)</span>
+                </div>
               </div>
             </div>
 
-            <!-- Connector 2 (Forked: 202 Instant vs Async Queue) -->
-            <div class="flow-connector connector-fork">
-              <div class="fork-branch branch-top">
-                <span class="latency-badge badge-instant">202 Accepted (&lt; 100ms)</span>
+            <!-- Flow Arrow 2 -->
+            <div class="flow-arrow-wrap">
+              <div class="flow-line line-dashed">
+                <div class="flow-dot dot-amber"></div>
               </div>
-              <div class="fork-branch branch-bottom">
-                <div class="particle particle-slow"></div>
-                <span class="latency-badge">Async Sync</span>
-              </div>
+              <span class="flow-speed-tag tag-amber">Async Batch</span>
             </div>
 
             <!-- Node 3: CRM Destination -->
-            <div class="pipeline-node node-crm">
-              <div class="node-icon">🔥</div>
-              <div class="node-body">
-                <span class="node-tag">Step 3: Background</span>
+            <div class="pipeline-card">
+              <div class="card-status-bar bg-orange"></div>
+              <div class="card-icon-wrap">🔥</div>
+              <div class="card-content">
+                <span class="card-step">Step 03</span>
                 <h4>Fireberry CRM</h4>
-                <p>Batch Chunk Sync</p>
+                <p class="card-desc">Chunked Background Sync</p>
+                <div class="card-meta">
+                  <span class="meta-tag">Batch Insert</span>
+                </div>
               </div>
             </div>
           </div>
 
+    </section>
+
+    <!-- Section 2: Why Now (Cost of Inaction) -->
+    <section id="why-now" class="section bg-white">
+      <div class="container">
+        <div class="section-title-badge">
+          <span class="badge-dot"></span> Executive Summary
+        </div>
+        <h2 class="section-heading">Why Infrastructure Evolution Matters Now</h2>
+        <p class="section-subheading">
+          Unpredictable CRM latencies are no longer just technical debt — they represent a hard ceiling on business revenue, engineering efficiency, and scaling limits.
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric-card card-danger">
+            <div class="metric-icon">📉</div>
+            <div class="metric-header">
+              <span class="metric-value">$[X] <span class="metric-unit">Lost / Mo</span></span>
+              <span class="metric-badge badge-rose">Revenue Leakage</span>
+            </div>
+            <h4>Missing Orders from CRM Timeouts</h4>
+            <p>Customer payments process successfully, but HTTP 504 timeouts from CRM result in dropped order records and manual recovery overhead.</p>
+          </div>
+
+          <div class="metric-card card-warning">
+            <div class="metric-icon">⏱️</div>
+            <div class="metric-header">
+              <span class="metric-value">[Y] <span class="metric-unit">Hours / Wk</span></span>
+              <span class="metric-badge badge-amber">Engineering Overhead</span>
+            </div>
+            <h4>Manual Log Digging & Troubleshooting</h4>
+            <p>Senior engineers waste critical development cycles searching raw logs across server nodes to trace failed CRM transactions and sync status.</p>
+          </div>
+
+          <div class="metric-card card-purple">
+            <div class="metric-icon">⚠️</div>
+            <div class="metric-header">
+              <span class="metric-value">[Z] <span class="metric-unit">Spikes / Mo</span></span>
+              <span class="metric-badge badge-purple">Scaling Ceiling</span>
+            </div>
+            <h4>Rate-Limit Crashes During Peak Traffic</h4>
+            <p>Unthrottled incoming lead surges trigger CRM rate-limit degradation, locking user interfaces for 30s+ and threatening conversion pipelines.</p>
+          </div>
         </div>
       </div>
     </section>
-  </main>
+
+    <!-- Section 3: Before / After Matrix -->
+    <section id="comparison" class="section">
+      <div class="container">
+        <div class="section-title-badge">
+          <span class="badge-dot"></span> Paradigm Shift
+        </div>
+        <h2 class="section-heading">Before vs. Target Architecture</h2>
+        <p class="section-subheading">
+          Transforming our backend pipeline from reactive firefighting to an autonomous, high-availability architecture.
+        </p>
+
+        <div class="comparison-table-wrapper">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">System Capability</th>
+                <th style="width: 39%;" class="th-before">Current Friction (Before)</th>
+                <th style="width: 39%;" class="th-after">Target Architecture (After)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-feature">
+                  <strong>Client Latency</strong>
+                  <span>API Response Time</span>
+                </td>
+                <td class="td-before">
+                  <div class="status-pill pill-bad">Blocked Execution</div>
+                  <p>Client requests lock for 30s+ waiting for CRM API execution to finish.</p>
+                </td>
+                <td class="td-after">
+                  <div class="status-pill pill-good">Instant &lt; 100ms</div>
+                  <p>Client gets instant <code>202 Accepted</code>. CRM writes decoupled via Message Queues.</p>
+                </td>
+              </tr>
+              <tr>
+                <td class="td-feature">
+                  <strong>Payment Integrity</strong>
+                  <span>Order Preservation</span>
+                </td>
+                <td class="td-before">
+                  <div class="status-pill pill-bad">Missing Orders</div>
+                  <p>HTTP 504 timeouts cause payments without matching CRM records.</p>
+                </td>
+                <td class="td-after">
+                  <div class="status-pill pill-good">Ghost Orders Backup</div>
+                  <p>Automatic fallback placeholders in Keeper Buffer preserve 100% of financial data.</p>
+                </td>
+              </tr>
+              <tr>
+                <td class="td-feature">
+                  <strong>Incident Diagnosis</strong>
+                  <span>RCA Efficiency</span>
+                </td>
+                <td class="td-before">
+                  <div class="status-pill pill-bad">Manual Investigation</div>
+                  <p>Hours spent manually searching multi-node log files during outages.</p>
+                </td>
+                <td class="td-after">
+                  <div class="status-pill pill-good">Autonomous AI Agent</div>
+                  <p>Rule-based AI Agent delivers instant <strong>Cause → Fix</strong> alerts to Discord.</p>
+                </td>
+              </tr>
+              <tr>
+                <td class="td-feature">
+                  <strong>Traffic Handling</strong>
+                  <span>Concurrency & Spikes</span>
+                </td>
+                <td class="td-before">
+                  <div class="status-pill pill-bad">Uncapped Spikes</div>
+                  <p>Traffic bursts trigger direct CRM rate-limit crashes.</p>
+                </td>
+                <td class="td-after">
+                  <div class="status-pill pill-good">Traffic Shaping</div>
+                  <p>Dynamic throttling & Batch Chunking (-60% HTTP overhead) operate below hard limits.</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
 </body>
 </html>
