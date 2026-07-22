@@ -1,60 +1,60 @@
-# Мастер-план внедрения и архитектуры
+# Master Implementation & Architecture Plan
 
-**Проект:** Инфраструктура OIS / Keeper и оптимизация CRM  
-**Целевая среда:** Antigravity  
-**Статус:** В процессе / Планирование  
+**Project:** OIS / Keeper Infrastructure & CRM Optimization  
+**Target Environment:** Antigravity  
+**Status:** In Progress / Planning  
 
 ---
 
-## 0. Базовая архитектура и контекст
+## 0. Base Architecture & Context
 
-*   **Архитектура OIS:** Разделенная архитектура (Decoupled). Laravel API (бэкенд) + React (фронтенд).
-*   **Деплой:** Фронтенд на Netlify, бэкенд на инфраструктуре Hetzner / DigitalOcean.
-*   **Ключевые системы:** Fireberry (Powerlink CRM), буферная очередь Keeper, WordPress Multi-sites, мониторинг System Dash.
+*   **OIS Architecture:** Decoupled Architecture. Laravel API (Backend) + React (Frontend).
+*   **Deployment:** Frontend hosted on Netlify, Backend on Hetzner / DigitalOcean infrastructure.
+*   **Core Systems:** Fireberry (Powerlink CRM), Keeper Buffer Queue, WordPress Multi-sites, System Dash Monitoring.
 
 ---
 
 ## 1. CRM Optimization & Fault Tolerance (Keeper / Powerlink)
 
-- [ ] **Асинхронный протокол обработки лидов**
-  - Внедрить очереди сообщений (Message Queues) для мгновенного возврата ответа `202 Accepted` (< 100ms) клиентам.
-- [ ] **Отказоустойчивость и Circuit Breakers**
-  - Настроить жесткий таймаут на выполнение HTTP-запросов к CRM в 5 секунд.
-  - Реализовать паттерн **Circuit Breaker** (автоматический выключатель) для заморозки прямой записи при деградации CRM.
-  - Применить алгоритм экспоненциального отката (**Exponential Backoff**) для повторных попыток в очереди `lead_insert_queue`.
-- [ ] **Защита платежей и "фантомные" заказы (Ghost Orders)**
-  - Асинхронно обрабатывать платежные вебхуки в Laravel; мгновенно возвращать статус успеха платежным шлюзам.
-  - Автоматически создавать **Ghost Orders** (резервные заказы) внутри Keeper Buffer при таймаутах (HTTP 504) от CRM, чтобы не терять финансовые данные.
-- [ ] **Анализ трафика и задержек**
-  - Провести аудит RPS/RPM для входящих вебхуков и потока трафика.
-  - Реализовать точное сопоставление временных меток (timestamps) и расчет дельты времени между попаданием лида в Keeper и сохранением в CRM.
-  - Создать аналитический модуль на основе логов за 90 дней для расчета жестких лимитов CRM и динамического управления входящим трафиком (Traffic Shaping).
+- [ ] **Async Lead Processing Protocol**
+  - Implement Message Queues for instant `202 Accepted` response (< 100ms) to clients.
+- [ ] **Resilience & Circuit Breakers**
+  - Enforce a strict 5-second HTTP execution timeout on all CRM API calls.
+  - Implement **Circuit Breaker** pattern to freeze direct writes when CRM degradations occur.
+  - Apply **Exponential Backoff** algorithm for retries in `lead_insert_queue`.
+- [ ] **Payment Protection & Ghost Orders**
+  - Asynchronously process payment webhooks in Laravel; send immediate success status to gateways.
+  - Auto-generate **Ghost Orders** inside Keeper Buffer when CRM HTTP 504 timeouts persist to protect financial records.
+- [ ] **Traffic & Latency Analytics**
+  - Conduct RPS/RPM audit on incoming webhooks and traffic flow.
+  - Implement precise timestamp matching and delta calculation between Keeper ingestion and CRM persistence.
+  - Build analytical module over 90-day execution log to calculate CRM Hard Limits for dynamic Traffic Shaping.
 
 ---
 
 ## 2. Infrastructure, Monitoring & MCP Integration
 
-- [ ] **Интеграция DigitalOcean MCP Server**
-  - Подключить `@modelcontextprotocol/server-digitalocean` через API-токен.
-  - Настроить прямой мониторинг Droplets через LLM (CPU, RAM, Network I/O) и автоматические алерты.
-- [ ] **Кастомный MCP-сервер для команды маркетинга**
-  - Разработать архитектуру Marketing MCP Server.
-  - Предоставить инструменты для получения аналитиков по UTM-меткам, управления рассылками и агрегации конверсий через AI-интерфейсы.
-- [ ] **Агент для работы с логами на базе правил и LLM-отчетность**
-  - Подключить AI-агента к логам `System dash`, сопоставляя их с системными инструкциями (Runbooks).
-  - Настроить автоматический вывод диагностики инцидентов в формате **Причина → Решение** напрямую в технические каналы Discord.
-  - Настроить пайплайн автоматической суммаризации логов с помощью LLM для подготовки технических и бизнес-отчетов для Элирана.
+- [ ] **DigitalOcean MCP Server Integration**
+  - Connect `@modelcontextprotocol/server-digitalocean` via API Token.
+  - Enable direct LLM monitoring for Droplets (CPU, RAM, Network I/O) and automated alerts.
+- [ ] **Marketing Team Custom MCP Server**
+  - Design architecture for Marketing MCP Server.
+  - Expose tools for UTM-analytics retrieval, broadcast controls, and conversion metric aggregation via AI interfaces.
+- [ ] **Rule-Based AI Log Agent & LLM Reporting**
+  - Connect AI Agent to `System dash` logs mapped against repository Runbooks.
+  - Output automated incident diagnostics in **Cause → Fix** format directly to Discord technical channels.
+  - Pipeline automatic log summarization to generate high-level technical/business reports for Eliran.
 - [ ] **Persistent Terminal History**
-  - Настроить бесконечную историю терминала (`HISTSIZE=-1`) с сохранением временных меток на всех серверах и локальных окружениях (`.bashrc` / `.zshrc`).
+  - Enforce persistent terminal history (`HISTSIZE=-1`) with timestamps across all nodes and dev environments (`.bashrc` / `.zshrc`).
 
 ---
 
 ## 3. Security, Knowledge Engineering & Process Management
 
 - [ ] **Knowledge Base MCP Server**
-  - Создать кастомный MCP-сервер базы знаний для передачи спецификаций архитектуры компании напрямую в Cursor / Claude Code.
-- [ ] **Гибридная интеграция Fireberry MCP**
-  - Интегрировать официальный Fireberry MCP сервер (`developers.fireberry.com/docs/mcp`) для автоматического получения схем объектов (`get_object_schema`).
-  - Прописать жесткие системные инструкции (system prompt guardrails), запрещающие LLM использовать прямые методы записи (`create_record`) в обход очередей Keeper.
-- [ ] **Высокоприоритетный тест-план (CI/CD)**
-  - Реализовать автоматические end-to-end тесты для 4 критических сценариев: асинхронная изоляция платежей, симуляция таймаута CRM (генерация Ghost Orders), соблюдение лимитов трафика и валидация схем данных.
+  - Build custom Knowledge Base MCP Server to stream company architecture specs directly to Cursor / Claude Code.
+- [ ] **Fireberry MCP Hybrid Setup**
+  - Integrate official Fireberry MCP server (`@fireberry/mcp-server` from [GitHub](https://github.com/fireberry/mcp-server)) for automated schema retrieval (`get_object_schema`).
+  - Embed strict system prompt guardrails prohibiting LLM direct write methods (`create_record`) outside Keeper queues.
+- [ ] **High-Value Test Matrix (CI/CD)**
+  - Integrate automated end-to-end tests covering 4 critical vectors: Payment Async Isolation, CRM Timeout Simulation (Ghost Order generation), Traffic Limit Enforcement, and Schema Validation.
