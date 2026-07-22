@@ -808,3 +808,86 @@
         </div>
       </div>
     </section>
+
+    <!-- Section 8: FAQ & Page Footer -->
+    <section id="faq" class="section bg-white">
+      <div class="container">
+        <div class="section-title-badge">
+          <span class="badge-dot"></span> Common Questions
+        </div>
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+        <p class="section-subheading">
+          Answers to technical details, migration risks, and operational specs.
+        </p>
+
+        <div class="faq-accordion">
+          
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span>Will this migration cause any platform downtime?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <p>Zero downtime. All new pipeline components deploy behind Feature Flags. We run shadow traffic verification on cloned payloads to validate performance before cutover.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span>How much maintenance do custom MCP servers require?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <p>Minimal. Custom MCP servers are built using official SDK standards over existing API routes, with zero additional state or database overhead to maintain.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span>What prevents Ghost Orders from creating duplicate CRM records?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <p>Idempotency keys (UUID v4) assigned at the Keeper Buffer layer ensure a strict one-to-one mapping across all background retries and recon crons.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span>How does Traffic Shaping handle unannounced CRM rate-limit changes?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-content">
+              <p>Traffic Shaping operates with a mandatory 20% safety margin below documented hard limits, automatically buffering surplus leads in the Keeper Queue.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <div class="brand-icon">IE</div>
+          <span>Infrastructure Evolution</span>
+        </div>
+        <p>OIS &amp; Keeper Infrastructure Optimization Plan</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#why-now">Back to Top ↑</a>
+        <a href="../chat-overview.md" target="_blank">Master Plan Markdown</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 OIS Technical Architecture. Internal Management Review Document.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
