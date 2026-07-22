@@ -134,33 +134,42 @@
 
         <div class="metrics-grid">
           <div class="metric-card card-danger">
-            <div class="metric-icon">📉</div>
-            <div class="metric-header">
-              <span class="metric-value">$[X] <span class="metric-unit">Lost / Mo</span></span>
+            <div class="metric-top-bar">
+              <div class="metric-icon-box icon-rose">📉</div>
               <span class="metric-badge badge-rose">Revenue Leakage</span>
             </div>
-            <h4>Missing Orders from CRM Timeouts</h4>
+            <div class="metric-header">
+              <span class="metric-value">$K+ <span class="metric-unit">Lost / Mo</span></span>
+            </div>
+            <h4>Uncaptured Revenue From<br>CRM HTTP 504 Timeouts</h4>
             <p>Customer payments process successfully, but HTTP 504 timeouts from CRM result in dropped order records and manual recovery overhead.</p>
+            <span class="metric-footnote">*Estimated baseline example</span>
           </div>
 
           <div class="metric-card card-warning">
-            <div class="metric-icon">⏱️</div>
-            <div class="metric-header">
-              <span class="metric-value">[Y] <span class="metric-unit">Hours / Wk</span></span>
+            <div class="metric-top-bar">
+              <div class="metric-icon-box icon-amber">⏱️</div>
               <span class="metric-badge badge-amber">Engineering Overhead</span>
             </div>
-            <h4>Manual Log Digging & Troubleshooting</h4>
+            <div class="metric-header">
+              <span class="metric-value">18h+ <span class="metric-unit">Spent / Wk</span></span>
+            </div>
+            <h4>Manual Log Investigation &amp;<br>Multi-Node Troubleshooting</h4>
             <p>Senior engineers waste critical development cycles searching raw logs across server nodes to trace failed CRM transactions and sync status.</p>
+            <span class="metric-footnote">*Estimated baseline example</span>
           </div>
 
           <div class="metric-card card-purple">
-            <div class="metric-icon">⚠️</div>
-            <div class="metric-header">
-              <span class="metric-value">[Z] <span class="metric-unit">Spikes / Mo</span></span>
+            <div class="metric-top-bar">
+              <div class="metric-icon-box icon-purple">⚠️</div>
               <span class="metric-badge badge-purple">Scaling Ceiling</span>
             </div>
-            <h4>Rate-Limit Crashes During Peak Traffic</h4>
+            <div class="metric-header">
+              <span class="metric-value">12+ <span class="metric-unit">Spikes / Mo</span></span>
+            </div>
+            <h4>Rate-Limit Concurrency Crashes<br>During Traffic Spikes</h4>
             <p>Unthrottled incoming lead surges trigger CRM rate-limit degradation, locking user interfaces for 30s+ and threatening conversion pipelines.</p>
+            <span class="metric-footnote">*Estimated baseline example</span>
           </div>
         </div>
       </div>
@@ -247,7 +256,235 @@
           </table>
         </div>
       </div>
-    </section>
+    <!-- Section 4: 5 Core Technical Pillars -->
+    <section id="pillars" class="section bg-white">
+      <div class="container">
+        <div class="section-title-badge">
+          <span class="badge-dot"></span> System Architecture
+        </div>
+        <h2 class="section-heading">5 Core Technical Pillars</h2>
+        <p class="section-subheading">
+          Engineering blueprints designed to eliminate bottlenecks, automate fault recovery, and integrate AI operations.
+        </p>
 
-</body>
-</html>
+        <div class="pillars-stack">
+          
+          <!-- Pillar 4.1: CRM Optimization & Fault Tolerance -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <div class="pillar-number">01</div>
+              <div class="pillar-title-group">
+                <span class="pillar-category">Resilience &amp; Scaling</span>
+                <h3>CRM Optimization &amp; Fault Tolerance</h3>
+              </div>
+            </div>
+            <div class="pillar-grid">
+              <div class="pillar-details">
+                <ul class="feature-list">
+                  <li>
+                    <strong>Async Lead Processing:</strong> Decoupled Message Queues returning <code>202 Accepted</code> (&lt;100ms) instantly to the client payload.
+                  </li>
+                  <li>
+                    <strong>Circuit Breakers:</strong> Automatic write-suspension during CRM degradation to prevent cascade server crashes.
+                  </li>
+                  <li>
+                    <strong>Exponential Backoff &amp; Retries:</strong> Non-blocking queue retries with intelligent delay backing and random jitter.
+                  </li>
+                  <li>
+                    <strong>Chunk API Requests:</strong> Aggregating single payloads into batch requests, reducing total CRM HTTP calls by <strong>60–80%</strong>.
+                  </li>
+                </ul>
+              </div>
+              <div class="pillar-preview preview-code">
+                <div class="code-box-header">
+                  <span class="code-dot dot-red"></span>
+                  <span class="code-dot dot-yellow"></span>
+                  <span class="code-dot dot-green"></span>
+                  <span class="code-title">CircuitBreaker.php</span>
+                </div>
+                <pre class="code-content"><code><span class="code-keyword">if</span> ($crm->isDegraded()) {
+    <span class="code-comment">// Open Circuit: Freeze direct writes</span>
+    CircuitBreaker::<span class="code-func">open</span>(<span class="code-str">'fireberry_crm'</span>, cooldown: <span class="code-num">180</span>);
+    KeeperQueue::<span class="code-func">enqueue</span>($payload, delay: <span class="code-num">300</span>);
+    <span class="code-keyword">return</span> <span class="code-func">response</span>()-&gt;<span class="code-func">json</span>([<span class="code-str">'status'</span> =&gt; <span class="code-str">'buffered'</span>], <span class="code-num">202</span>);
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 4.2: Payment Protection & Data Integrity -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <div class="pillar-number">02</div>
+              <div class="pillar-title-group">
+                <span class="pillar-category">Financial Protection</span>
+                <h3>Payment Protection &amp; Data Integrity</h3>
+              </div>
+            </div>
+            <div class="pillar-grid">
+              <div class="pillar-details">
+                <ul class="feature-list">
+                  <li>
+                    <strong>Ghost Orders:</strong> Automatic fallback placeholders in Keeper Buffer triggered during HTTP 504 timeouts to preserve 100% of order records.
+                  </li>
+                  <li>
+                    <strong>Async Payment Webhooks:</strong> Isolated gateway confirmation layer detached from downstream CRM sync execution.
+                  </li>
+                  <li>
+                    <strong>Idempotence Guarantee:</strong> Unique transaction UUID keys preventing duplicate order creation across retries.
+                  </li>
+                </ul>
+              </div>
+              <div class="pillar-preview preview-status">
+                <div class="status-box">
+                  <div class="status-box-header">
+                    <span>Payment Gateway Webhook</span>
+                    <span class="badge-emerald">200 OK Delivered</span>
+                  </div>
+                  <div class="status-timeline">
+                    <div class="timeline-step step-done">
+                      <span class="step-icon">✓</span>
+                      <span>Payment Processed</span>
+                    </div>
+                    <div class="timeline-step step-warning">
+                      <span class="step-icon">⏱️</span>
+                      <span>CRM 504 Timeout</span>
+                    </div>
+                    <div class="timeline-step step-ghost">
+                      <span class="step-icon">🛡️</span>
+                      <span>Ghost Order Created (Keeper DB)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 4.3: Traffic Analytics & Limit Enforcement -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <div class="pillar-number">03</div>
+              <div class="pillar-title-group">
+                <span class="pillar-category">Traffic Control</span>
+                <h3>Traffic Analytics &amp; Limit Enforcement</h3>
+              </div>
+            </div>
+            <div class="pillar-grid">
+              <div class="pillar-details">
+                <ul class="feature-list">
+                  <li>
+                    <strong>Audit Logging:</strong> Real-time tracking of RPS (Requests Per Second) and RPM (Requests Per Minute) metrics.
+                  </li>
+                  <li>
+                    <strong>Log-Driven Hard Limits:</strong> 90-day historic log analytics engine calculating CRM concurrency thresholds.
+                  </li>
+                  <li>
+                    <strong>Dynamic Traffic Shaping:</strong> Intelligent throttle layers paired with batch chunking to smooth peak load spikes.
+                  </li>
+                </ul>
+              </div>
+              <div class="pillar-preview preview-graph">
+                <div class="graph-box">
+                  <div class="graph-header">
+                    <span>CRM Load vs. Concurrency Threshold</span>
+                    <span class="tag-amber">Traffic Shaping Active</span>
+                  </div>
+                  <div class="graph-bars">
+                    <div class="bar-col"><div class="bar-fill fill-normal" style="height: 40%;"></div><span>08:00</span></div>
+                    <div class="bar-col"><div class="bar-fill fill-normal" style="height: 65%;"></div><span>10:00</span></div>
+                    <div class="bar-col"><div class="bar-fill fill-spike" style="height: 95%;"></div><span class="label-spike">Peak</span></div>
+                    <div class="bar-col"><div class="bar-fill fill-shaped" style="height: 70%;"></div><span>14:00</span></div>
+                    <div class="bar-col"><div class="bar-fill fill-normal" style="height: 45%;"></div><span>16:00</span></div>
+                  </div>
+                  <div class="graph-limit-line"><span>Hard Limit (Throttled Margin)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 4.4: AI-Powered Log Agent & Diagnostics -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <div class="pillar-number">04</div>
+              <div class="pillar-title-group">
+                <span class="pillar-category">Autonomous Operations</span>
+                <h3>AI-Powered Log Agent &amp; Diagnostics</h3>
+              </div>
+            </div>
+            <div class="pillar-grid">
+              <div class="pillar-details">
+                <ul class="feature-list">
+                  <li>
+                    <strong>Deep Service Integration:</strong> Comprehensive system audit mapping microservices into a unified AI agent context.
+                  </li>
+                  <li>
+                    <strong>Rule-Based AI Log Agent:</strong> Automated diagnostics executing against repository Runbooks.
+                  </li>
+                  <li>
+                    <strong>Automated RCA:</strong> Root Cause Analysis formatted in <strong>Cause → Fix</strong> sent directly to technical Discord channels.
+                  </li>
+                  <li>
+                    <strong>Executive Summaries:</strong> Automated high-level performance reports generated for management.
+                  </li>
+                </ul>
+              </div>
+              <div class="pillar-preview preview-discord">
+                <div class="discord-card">
+                  <div class="discord-header">
+                    <span class="bot-badge">System Dash AI</span>
+                    <span class="discord-time">Today at 14:22</span>
+                  </div>
+                  <div class="discord-embed">
+                    <div class="embed-title">⚠️ Incident RCA: Fireberry CRM Degradation</div>
+                    <div class="embed-field">
+                      <strong>CAUSE:</strong> Rate limit hit (HTTP 429) on <code>/api/leads</code> endpoint.
+                    </div>
+                    <div class="embed-field field-fix">
+                      <strong>FIX APPLIED:</strong> Circuit Breaker opened. Switched to Batch Chunking. 42 payloads queued in Keeper Buffer.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 4.5: Model Context Protocol (MCP) Ecosystem -->
+          <div class="pillar-card">
+            <div class="pillar-header">
+              <div class="pillar-number">05</div>
+              <div class="pillar-title-group">
+                <span class="pillar-category">AI Infrastructure</span>
+                <h3>Model Context Protocol (MCP) Ecosystem</h3>
+              </div>
+            </div>
+            <div class="pillar-grid">
+              <div class="pillar-details">
+                <ul class="feature-list">
+                  <li>
+                    <strong>DigitalOcean MCP:</strong> Direct server telemetry (CPU, RAM, Network) exposed to AI reasoning for instant infra alerts.
+                  </li>
+                  <li>
+                    <strong>Fireberry MCP (<code>@fireberry/mcp-server</code>):</strong> Automated schema inspection with strict write-prohibitions.
+                  </li>
+                  <li>
+                    <strong>Marketing MCP:</strong> Natural language querying for UTM metrics and campaign controls without dev dependencies.
+                  </li>
+                  <li>
+                    <strong>Knowledge Base MCP:</strong> Internal company architectural specs injected directly into developer IDEs.
+                  </li>
+                </ul>
+              </div>
+              <div class="pillar-preview preview-mcp">
+                <div class="mcp-grid">
+                  <div class="mcp-item"><span>🌊</span> DigitalOcean MCP</div>
+                  <div class="mcp-item"><span>🔥</span> Fireberry MCP</div>
+                  <div class="mcp-item"><span>📊</span> Marketing MCP</div>
+                  <div class="mcp-item"><span>📚</span> Knowledge Base MCP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
