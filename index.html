@@ -467,6 +467,9 @@
                     <strong>Deep Service Integration:</strong> Comprehensive system audit mapping microservices into a unified AI agent context.
                   </li>
                   <li>
+                    <strong>Historical Log Trend Analysis:</strong> Comparing live error spikes against historic incident patterns to detect anomaly shifts &amp; regressions.
+                  </li>
+                  <li>
                     <strong>Rule-Based AI Log Agent:</strong> Automated diagnostics executing against repository Runbooks.
                   </li>
                   <li>
@@ -487,6 +490,9 @@
                     <div class="embed-title">⚠️ Incident RCA: Fireberry CRM Degradation</div>
                     <div class="embed-field">
                       <strong>CAUSE:</strong> Rate limit hit (HTTP 429) on <code>/api/leads</code> endpoint.
+                    </div>
+                    <div class="embed-field field-trend">
+                      <strong>HISTORIC MATCH:</strong> Matches 90-day degradation pattern #14 (87% confidence).
                     </div>
                     <div class="embed-field field-fix">
                       <strong>FIX APPLIED:</strong> Circuit Breaker opened. Switched to Batch Chunking. 42 payloads queued in Keeper Buffer.
@@ -530,6 +536,243 @@
                   <div class="mcp-item"><span>📊</span> Marketing MCP</div>
                   <div class="mcp-item"><span>📚</span> Knowledge Base MCP</div>
                 </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Risks & Dependencies -->
+    <section id="risks" class="section">
+      <div class="container">
+        <div class="section-title-badge">
+          <span class="badge-dot"></span> Risk Management
+        </div>
+        <h2 class="section-heading">Risks &amp; Mitigation Strategies</h2>
+        <p class="section-subheading">
+          Proactive risk management protocols to guarantee zero-downtime deployment and data safety.
+        </p>
+
+        <div class="risk-table-wrapper">
+          <table class="risk-table">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Identified Risk</th>
+                <th style="width: 16%;">Impact Level</th>
+                <th style="width: 56%;">Mitigation Strategy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-risk-title">
+                  <strong>Async Migration Instability</strong>
+                  <span>Queue handling edge cases</span>
+                </td>
+                <td><span class="badge-impact impact-medium">Medium</span></td>
+                <td>Phased rollout behind Feature Flags; shadow traffic testing prior to primary traffic cutover.</td>
+              </tr>
+              <tr>
+                <td class="td-risk-title">
+                  <strong>Unannounced CRM API Changes</strong>
+                  <span>Vendor schema mutations</span>
+                </td>
+                <td><span class="badge-impact impact-medium">Medium</span></td>
+                <td>Traffic Shaping operates with a 20% safety margin below documented hard limits; schema validation tests in CI.</td>
+              </tr>
+              <tr>
+                <td class="td-risk-title">
+                  <strong>Ghost Order Edge Cases</strong>
+                  <span>Duplicate order creation risk</span>
+                </td>
+                <td><span class="badge-impact impact-high">High</span></td>
+                <td>Idempotency keys assigned at Keeper Buffer layer; dedicated E2E automated test matrix prior to Phase 1.</td>
+              </tr>
+              <tr>
+                <td class="td-risk-title">
+                  <strong>AI Log Agent False Positives</strong>
+                  <span>Alert fatigue or wrong RCA</span>
+                </td>
+                <td><span class="badge-impact impact-low">Low–Medium</span></td>
+                <td>Human-in-the-loop validation during initial rollout; high confidence threshold required before alert triggers.</td>
+              </tr>
+              <tr>
+                <td class="td-risk-title">
+                  <strong>MCP Server Sprawl</strong>
+                  <span>Maintenance &amp; security drift</span>
+                </td>
+                <td><span class="badge-impact impact-low">Low</span></td>
+                <td>Centralized internal MCP registry with designated team ownership per server node.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: 4-Phase Roadmap -->
+    <section id="roadmap" class="section bg-white">
+      <div class="container">
+        <div class="section-title-badge">
+          <span class="badge-dot"></span> Execution Plan
+        </div>
+        <h2 class="section-heading">4-Phase Implementation Roadmap</h2>
+        <p class="section-subheading">
+          Sequential execution milestones organized by component ownership and architectural priorities.
+        </p>
+
+        <div class="roadmap-grid">
+          
+          <!-- Phase 1 -->
+          <div class="roadmap-card">
+            <div class="phase-header">
+              <span class="phase-number">Phase 01</span>
+              <span class="phase-owner">Lead AI / Tech Partner</span>
+            </div>
+            <h3>Resilience &amp; Data Integrity</h3>
+            <ul class="phase-checklist">
+              <li>Async Lead Processing (Message Queues)</li>
+              <li>Circuit Breakers &amp; Exponential Backoff</li>
+              <li>Ghost Orders &amp; Async Payment Webhooks</li>
+              <li>Batch Chunking Engine Setup</li>
+            </ul>
+            <div class="phase-status status-active">
+              <span class="pulse-dot-sm"></span> High Priority Target
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="roadmap-card">
+            <div class="phase-header">
+              <span class="phase-number">Phase 02</span>
+              <span class="phase-owner">Backend / Infra Engineer</span>
+            </div>
+            <h3>Analytics &amp; Log Automation</h3>
+            <ul class="phase-checklist">
+              <li>RPS / RPM Auditing &amp; 90-Day Log Analytics</li>
+              <li>Deep Service Inspection &amp; AI Log Agent</li>
+              <li>Discord Automated RCA Alerts (Cause → Fix)</li>
+              <li>Persistent Terminal History (<code>HISTSIZE=-1</code>)</li>
+            </ul>
+            <div class="phase-status">Upcoming Phase</div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="roadmap-card">
+            <div class="phase-header">
+              <span class="phase-number">Phase 03</span>
+              <span class="phase-owner">Lead AI / Tech Partner</span>
+            </div>
+            <h3>AI-Driven Integrations &amp; Scaling</h3>
+            <ul class="phase-checklist">
+              <li>DigitalOcean MCP &amp; Fireberry MCP Deployments</li>
+              <li>Knowledge Base MCP Server Setup</li>
+              <li>Dynamic Traffic Shaping &amp; Throttling</li>
+            </ul>
+            <div class="phase-status">Upcoming Phase</div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="roadmap-card">
+            <div class="phase-header">
+              <span class="phase-number">Phase 04</span>
+              <span class="phase-owner">Full-Stack Engineer</span>
+            </div>
+            <h3>Optimization &amp; Marketing Tools</h3>
+            <ul class="phase-checklist">
+              <li>Custom Marketing Team MCP Server Architecture</li>
+              <li>High-Value E2E Test Matrix Coverage</li>
+              <li>Cost / Performance Tuning Pass Across Pipelines</li>
+            </ul>
+            <div class="phase-status">Upcoming Phase</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Success Metrics (KPI Tracker) -->
+    <section id="kpis" class="section">
+      <div class="container">
+        <div class="section-title-badge">
+          <span class="badge-dot"></span> KPI Tracker
+        </div>
+        <h2 class="section-heading">Quantifiable Success Metrics</h2>
+        <p class="section-subheading">
+          Measurable benchmarks to track the performance impact of our new infrastructure architecture.
+        </p>
+
+        <div class="kpi-grid">
+          
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Client API Response Time</span>
+              <span class="kpi-method">APM Dashboard (p99)</span>
+            </div>
+            <div class="kpi-comparison">
+              <div class="kpi-state kpi-current">
+                <span>Before</span>
+                <strong>5s – 30s+</strong>
+              </div>
+              <div class="kpi-arrow">→</div>
+              <div class="kpi-state kpi-target">
+                <span>Target</span>
+                <strong>&lt; 100ms</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Missing Orders on CRM Timeouts</span>
+              <span class="kpi-method">Daily Reconciliation Diff</span>
+            </div>
+            <div class="kpi-comparison">
+              <div class="kpi-state kpi-current">
+                <span>Before</span>
+                <strong>Occasional Drops</strong>
+              </div>
+              <div class="kpi-arrow">→</div>
+              <div class="kpi-state kpi-target">
+                <span>Target</span>
+                <strong>0 (Zero Data Loss)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Incident RCA Lead Time</span>
+              <span class="kpi-method">Discord Alert Trigger</span>
+            </div>
+            <div class="kpi-comparison">
+              <div class="kpi-state kpi-current">
+                <span>Before</span>
+                <strong>Manual (30m–2h)</strong>
+              </div>
+              <div class="kpi-arrow">→</div>
+              <div class="kpi-state kpi-target">
+                <span>Target</span>
+                <strong>&lt; 60 Seconds</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">CRM API HTTP Call Volume</span>
+              <span class="kpi-method">Batch Chunk Efficiency</span>
+            </div>
+            <div class="kpi-comparison">
+              <div class="kpi-state kpi-current">
+                <span>Before</span>
+                <strong>Single Requests</strong>
+              </div>
+              <div class="kpi-arrow">→</div>
+              <div class="kpi-state kpi-target">
+                <span>Target</span>
+                <strong>-60% Overhead</strong>
               </div>
             </div>
           </div>
