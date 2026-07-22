@@ -365,7 +365,7 @@
             <div class="pillar-header">
               <div class="pillar-number">03</div>
               <div class="pillar-title-group">
-                <span class="pillar-category">Traffic Control</span>
+                <span class="pillar-category">Traffic Control &amp; Telemetry</span>
                 <h3>Traffic Analytics &amp; Limit Enforcement</h3>
               </div>
             </div>
@@ -373,30 +373,79 @@
               <div class="pillar-details">
                 <ul class="feature-list">
                   <li>
-                    <strong>Audit Logging:</strong> Real-time tracking of RPS (Requests Per Second) and RPM (Requests Per Minute) metrics.
+                    <strong>Cloudflare Edge Analytics:</strong> Real-time tracking of edge requests, WAF rules, and geo-distributed traffic spikes before hitting origin.
                   </li>
                   <li>
-                    <strong>Log-Driven Hard Limits:</strong> 90-day historic log analytics engine calculating CRM concurrency thresholds.
+                    <strong>DigitalOcean Droplet Telemetry:</strong> CPU, RAM, and Network I/O metrics integrated into live infrastructure load monitoring.
                   </li>
                   <li>
-                    <strong>Dynamic Traffic Shaping:</strong> Intelligent throttle layers paired with batch chunking to smooth peak load spikes.
+                    <strong>Cache Hit Rate Optimization:</strong> Redis &amp; CDN cache warming strategies to keep origin database queries under strict limits.
+                  </li>
+                  <li>
+                    <strong>Dynamic Traffic Shaping:</strong> Log-driven 90-day historic analytics engine smoothing concurrency spikes via batch chunking.
                   </li>
                 </ul>
               </div>
-              <div class="pillar-preview preview-graph">
-                <div class="graph-box">
-                  <div class="graph-header">
-                    <span>CRM Load vs. Concurrency Threshold</span>
-                    <span class="tag-amber">Traffic Shaping Active</span>
+              <div class="pillar-preview preview-telemetry">
+                <div class="telemetry-dashboard">
+                  <div class="telemetry-header">
+                    <span class="telemetry-title">Live Multi-Layer Telemetry</span>
+                    <span class="status-live"><span class="pulse-dot-sm"></span> Syncing</span>
                   </div>
-                  <div class="graph-bars">
-                    <div class="bar-col"><div class="bar-fill fill-normal" style="height: 40%;"></div><span>08:00</span></div>
-                    <div class="bar-col"><div class="bar-fill fill-normal" style="height: 65%;"></div><span>10:00</span></div>
-                    <div class="bar-col"><div class="bar-fill fill-spike" style="height: 95%;"></div><span class="label-spike">Peak</span></div>
-                    <div class="bar-col"><div class="bar-fill fill-shaped" style="height: 70%;"></div><span>14:00</span></div>
-                    <div class="bar-col"><div class="bar-fill fill-normal" style="height: 45%;"></div><span>16:00</span></div>
+                  
+                  <div class="telemetry-metrics-grid">
+                    <!-- Cloudflare Layer -->
+                    <div class="telemetry-card">
+                      <div class="telemetry-card-title">
+                        <span>☁️ Cloudflare Edge</span>
+                        <span class="badge-blue">WAF Active</span>
+                      </div>
+                      <div class="telemetry-value-row">
+                        <span class="t-value">1.4K <small>RPS</small></span>
+                        <span class="t-sub text-emerald">94% Cache Hit</span>
+                      </div>
+                      <div class="telemetry-progress-bar"><div class="progress-fill fill-blue" style="width: 94%;"></div></div>
+                    </div>
+
+                    <!-- DigitalOcean Layer -->
+                    <div class="telemetry-card">
+                      <div class="telemetry-card-title">
+                        <span>🌊 Server Droplet</span>
+                        <span class="badge-emerald">Healthy</span>
+                      </div>
+                      <div class="telemetry-value-row">
+                        <span class="t-value">32% <small>CPU</small></span>
+                        <span class="t-sub text-muted">4.1 / 16 GB RAM</span>
+                      </div>
+                      <div class="telemetry-progress-bar"><div class="progress-fill fill-emerald" style="width: 32%;"></div></div>
+                    </div>
+
+                    <!-- Redis / Cache Layer -->
+                    <div class="telemetry-card">
+                      <div class="telemetry-card-title">
+                        <span>⚡ Redis Cache</span>
+                        <span class="badge-amber">Warmed</span>
+                      </div>
+                      <div class="telemetry-value-row">
+                        <span class="t-value">98.6% <small>Hits</small></span>
+                        <span class="t-sub text-emerald">&lt; 2ms Latency</span>
+                      </div>
+                      <div class="telemetry-progress-bar"><div class="progress-fill fill-amber" style="width: 98%;"></div></div>
+                    </div>
+
+                    <!-- Fireberry CRM Layer (Degraded / Bad Performance) -->
+                    <div class="telemetry-card card-alert">
+                      <div class="telemetry-card-title">
+                        <span>🔥 Fireberry CRM</span>
+                        <span class="badge-rose">Degraded</span>
+                      </div>
+                      <div class="telemetry-value-row">
+                        <span class="t-value text-rose">12.4s <small>Delay</small></span>
+                        <span class="t-sub text-rose">42% Errors</span>
+                      </div>
+                      <div class="telemetry-progress-bar"><div class="progress-fill fill-rose" style="width: 88%;"></div></div>
+                    </div>
                   </div>
-                  <div class="graph-limit-line"><span>Hard Limit (Throttled Margin)</span></div>
                 </div>
               </div>
             </div>

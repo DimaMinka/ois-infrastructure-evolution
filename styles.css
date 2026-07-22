@@ -804,58 +804,129 @@ a:hover {
 .step-warning { color: var(--accent-amber); }
 .step-ghost { color: var(--accent-blue); background-color: var(--accent-blue-light); border: 1px solid var(--accent-blue-border); }
 
-/* Graph Preview */
-.graph-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.graph-bars {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  height: 90px;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.25rem;
-}
-
-.bar-col {
+/* Telemetry Dashboard Preview - Compact 2x2 Grid */
+.telemetry-dashboard {
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
+}
+
+.telemetry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.status-live {
+  display: flex;
   align-items: center;
   gap: 0.4rem;
-  width: 15%;
+  color: var(--accent-emerald);
 }
 
-.bar-fill {
-  width: 100%;
-  border-radius: 3px 3px 0 0;
+.pulse-dot-sm {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-emerald);
+  border-radius: var(--radius-full);
+  animation: pulse-animation 2s infinite;
 }
 
-.fill-normal { background-color: #BFDBFE; }
-.fill-spike { background-color: #FCA5A5; }
-.fill-shaped { background-color: #A7F3D0; }
+.telemetry-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
 
-.bar-col span {
+.telemetry-card {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.65rem;
+}
+
+.card-alert {
+  background-color: var(--accent-rose-light);
+  border-color: #FECDD3;
+}
+
+.telemetry-card-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-size: 0.6875rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.badge-blue {
+  background-color: var(--accent-blue-light);
+  color: var(--accent-blue);
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+.telemetry-card .badge-rose,
+.telemetry-card .badge-emerald,
+.telemetry-card .badge-amber {
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+.telemetry-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.25rem;
+}
+
+.t-value {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.t-value small {
+  font-size: 0.6875rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
-.graph-limit-line {
-  margin-top: 0.5rem;
-  border-top: 2px dashed var(--accent-rose);
-  padding-top: 0.25rem;
-  text-align: right;
-}
-
-.graph-limit-line span {
+.t-sub {
   font-size: 0.6875rem;
-  color: var(--accent-rose);
   font-weight: 600;
 }
+
+.text-emerald { color: var(--accent-emerald); }
+.text-rose { color: var(--accent-rose); }
+
+.telemetry-progress-bar {
+  height: 4px;
+  background-color: var(--border-color);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.fill-blue { background-color: var(--accent-blue); }
+.fill-emerald { background-color: var(--accent-emerald); }
+.fill-amber { background-color: var(--accent-amber); }
+.fill-rose { background-color: var(--accent-rose); }
 
 /* Discord Preview */
 .discord-card {
