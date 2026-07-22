@@ -33,7 +33,84 @@
   </header>
 
   <main>
-    <!-- Sections will be appended step-by-step -->
+    <!-- Section 1: Hero Section -->
+    <section class="hero-section section">
+      <div class="container">
+        <div class="hero-content">
+          <div class="section-title-badge">
+            <span class="badge-dot"></span> Architectural Strategy & Vision
+          </div>
+          <h1 class="hero-headline">
+            Scaling Our Infrastructure for <span class="text-gradient">Bulletproof Reliability</span> & Instant Execution
+          </h1>
+          <p class="hero-subheadline">
+            Eliminating CRM bottlenecks, automating fault tolerance, and driving AI-powered operations. Delivering <strong>&lt; 100ms client response times</strong> and <strong>99.9% pipeline availability</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#why-now" class="btn-primary btn-lg">Explore Roadmap</a>
+            <a href="#pillars" class="btn-secondary btn-lg">Technical Pillars</a>
+          </div>
+        </div>
+
+        <!-- Interactive / Animated Data Flow Diagram -->
+        <div class="flow-diagram-container">
+          <div class="diagram-header">
+            <span class="diagram-title">System Pipeline Flow (Client Request → Async Sync)</span>
+            <span class="status-indicator"><span class="pulse-dot"></span> Pipeline Active</span>
+          </div>
+
+          <div class="pipeline-grid">
+            <!-- Node 1: Client Request -->
+            <div class="pipeline-node node-client">
+              <div class="node-icon">⚡</div>
+              <div class="node-body">
+                <span class="node-tag">Step 1: Client Payload</span>
+                <h4>Incoming Webhook</h4>
+                <p>Lead / Order Submit</p>
+              </div>
+            </div>
+
+            <!-- Connector 1 -->
+            <div class="flow-connector">
+              <div class="particle particle-fast"></div>
+              <span class="latency-badge">&lt; 10ms</span>
+            </div>
+
+            <!-- Node 2: Keeper Buffer -->
+            <div class="pipeline-node node-keeper highlight-node">
+              <div class="node-icon">🛡️</div>
+              <div class="node-body">
+                <span class="node-tag tag-success">Step 2: Buffer Layer</span>
+                <h4>Keeper Queue</h4>
+                <p>Assign UUID & Detach</p>
+              </div>
+            </div>
+
+            <!-- Connector 2 (Forked: 202 Instant vs Async Queue) -->
+            <div class="flow-connector connector-fork">
+              <div class="fork-branch branch-top">
+                <span class="latency-badge badge-instant">202 Accepted (&lt; 100ms)</span>
+              </div>
+              <div class="fork-branch branch-bottom">
+                <div class="particle particle-slow"></div>
+                <span class="latency-badge">Async Sync</span>
+              </div>
+            </div>
+
+            <!-- Node 3: CRM Destination -->
+            <div class="pipeline-node node-crm">
+              <div class="node-icon">🔥</div>
+              <div class="node-body">
+                <span class="node-tag">Step 3: Background</span>
+                <h4>Fireberry CRM</h4>
+                <p>Batch Chunk Sync</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
   </main>
 
 </body>
