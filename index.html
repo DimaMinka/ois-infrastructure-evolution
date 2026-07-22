@@ -880,7 +880,7 @@
 
       <div class="footer-links">
         <a href="#why-now">Back to Top ↑</a>
-        <a href="../chat-overview.md" target="_blank">Master Plan Markdown</a>
+        <button id="open-master-plan-btn" class="btn-secondary btn-sm" style="color: white; border-color: #334155; background: #1E293B;">View Master Plan Markdown 📄</button>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -888,6 +888,24 @@
     </div>
   </footer>
 
+  <!-- Master Plan Modal Viewer -->
+  <div id="master-plan-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>📄 Master Implementation &amp; Architecture Plan</span>
+          <small>chat-overview.md</small>
+        </div>
+        <button id="close-modal-btn" class="modal-close">&times;</button>
+      </div>
+      <div id="markdown-viewer-body" class="modal-body markdown-body">
+        <div class="loading-spinner">Loading Master Plan Markdown...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marked.js CDN for Markdown Parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

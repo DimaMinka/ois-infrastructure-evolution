@@ -1369,9 +1369,112 @@ a:hover {
   text-align: center;
 }
 
-.footer-bottom p {
-  font-size: 0.8125rem;
-  color: #64748B;
+/* Master Plan Modal & Markdown Viewer Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 960px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform var(--transition-normal);
+}
+
+.modal-overlay.active .modal-container {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.75rem;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-title span {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-title small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.25rem;
+  transition: color var(--transition-fast);
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: 2rem;
+  overflow-y: auto;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+/* Beautiful Markdown Typography */
+.markdown-body h1 { font-size: 1.75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+.markdown-body h2 { font-size: 1.35rem; margin: 1.5rem 0 0.75rem 0; color: var(--accent-blue); border-bottom: 1px dashed var(--border-color); padding-bottom: 0.3rem; }
+.markdown-body h3 { font-size: 1.1rem; margin: 1.2rem 0 0.5rem 0; }
+.markdown-body ul, .markdown-body ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+.markdown-body li { margin-bottom: 0.4rem; }
+.markdown-body p { margin-bottom: 1rem; color: var(--text-secondary); }
+.markdown-body hr { border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0; }
+.markdown-body code { background-color: var(--bg-subtle); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.85rem; color: var(--accent-blue); }
+.markdown-body input[type="checkbox"] { margin-right: 0.5rem; transform: scale(1.2); }
+
+.loading-spinner {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .metric-card p {

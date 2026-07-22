@@ -37,4 +37,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Master Plan Markdown Modal Viewer
+  const modal = document.getElementById('master-plan-modal');
+  const openBtn = document.getElementById('open-master-plan-btn');
+  const closeBtn = document.getElementById('close-modal-btn');
+  const viewerBody = document.getElementById('markdown-viewer-body');
+  let isLoaded = false;
+
+  if (openBtn && modal) {
+    openBtn.addEventListener('click', async () => {
+      modal.classList.add('active');
+
+      if (!isLoaded) {
+        try {
+          const response = await fetch('/chat-overview.md');
+          if (!response.ok) throw new Error('Markdown file not found');
+          const markdownText = await response.text();
+          
+          if (window.marked) {
+            viewerBody.innerHTML = window.marked.parse(markdownText);
+          } else {
+            viewerBody.textContent = markdownText;
+          }
+          isLoaded = true;
+        } catch (err) {
+          viewerBody.innerHTML = `<div class="error-msg" style="color: var(--accent-rose);">Failed to load Master Plan: ${err.message}</div>`;
+        }
+      }
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+  }
 });
